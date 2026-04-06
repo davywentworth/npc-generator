@@ -12,6 +12,42 @@
   letter-spacing: 0.08em;
 }
 
+.npc-new-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.npc-new-input {
+  flex: 1;
+  background: var(--background-modifier-form-field);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 4px 8px;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+}
+
+.npc-new-input:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+}
+
+.npc-new-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+  border-radius: var(--radius-s);
+  padding: 4px 10px;
+  font-size: var(--font-ui-medium);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.npc-new-btn:hover {
+  background: var(--interactive-accent-hover);
+}
+
 .npc-list {
   list-style: none;
   margin: 0;

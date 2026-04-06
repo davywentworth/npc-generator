@@ -38,12 +38,43 @@ export class NpcListView extends ItemView {
 
     contentEl.createEl("h3", { text: "NPCs" });
 
+    // New NPC input
+    const newNpcRow = contentEl.createDiv({ cls: "npc-new-row" });
+    const nameInput = newNpcRow.createEl("input", {
+      type: "text",
+      cls: "npc-new-input",
+      attr: { placeholder: "New NPC name…" },
+    });
+    const addBtn = newNpcRow.createEl("button", {
+      text: "+",
+      cls: "npc-new-btn",
+    });
+
+    const submit = () => {
+      const name = nameInput.value.trim();
+      if (!name) return;
+      nameInput.value = "";
+      this.openEditModal(name);
+    };
+
+    addBtn.addEventListener("click", submit);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submit();
+    });
+
+    // Build sorted name list: saved first, then unsaved, custom names included
     const data: NPCData = this.plugin.npcData;
+    const customNames = Object.keys(data).filter((n) => !NPC_NAMES.includes(n));
+    const allNames = [...NPC_NAMES, ...customNames];
+
+    const filled = allNames.filter((n) => !!data[n]);
+    const empty = allNames.filter((n) => !data[n]);
+    const sorted = [...filled, ...empty];
+
     const list = contentEl.createEl("ul", { cls: "npc-list" });
 
-    for (const name of NPC_NAMES) {
-      const npc = data[name];
-      const isFilled = !!npc;
+    for (const name of sorted) {
+      const isFilled = !!data[name];
 
       const item = list.createEl("li", {
         cls: `npc-list-item ${isFilled ? "npc-list-item--filled" : "npc-list-item--empty"}`,
