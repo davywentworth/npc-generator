@@ -36,6 +36,8 @@ export class NpcDetailModal extends Modal {
     const header = contentEl.createDiv({ cls: "npc-detail-header" });
     header.createSpan({ text: dispositionLabel, cls: dispositionCls });
 
+    contentEl.createEl("hr", { cls: "npc-detail-divider" });
+
     this.addField(contentEl, "Location", this.npc.location);
     this.addField(contentEl, "Faction", this.npc.faction);
     contentEl.createEl("hr", { cls: "npc-detail-divider" });
