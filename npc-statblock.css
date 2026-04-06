@@ -103,6 +103,22 @@
 .npc-disp--hostile  { background: #9C2B1B; }
 .npc-disp--unknown  { background: #888;    }
 
+/* Live preview / source editor */
+.npc-statblock.cm-editor .npc-disp,
+.npc-statblock .cm-line hr,
+.is-live-preview.npc-statblock hr {
+  border: none;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--sb-rule-bg) 12%,
+    var(--sb-rule-bg) 88%,
+    transparent 100%
+  );
+  margin: 10px 0;
+}
+
 /* Embedded notes (![[Name]]) — keep the frame visible */
 .markdown-embed .npc-statblock {
   margin: 0;

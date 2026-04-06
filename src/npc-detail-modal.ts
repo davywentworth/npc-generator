@@ -11,11 +11,13 @@ const DISPOSITION_LABELS: Record<string, string> = {
 export class NpcDetailModal extends Modal {
   private npc: NPC;
   private onEdit: () => void;
+  private onReset: () => void;
 
-  constructor(app: App, npc: NPC, onEdit: () => void) {
+  constructor(app: App, npc: NPC, onEdit: () => void, onReset: () => void) {
     super(app);
     this.npc = npc;
     this.onEdit = onEdit;
+    this.onReset = onReset;
   }
 
   onOpen() {
@@ -41,14 +43,25 @@ export class NpcDetailModal extends Modal {
     contentEl.createEl("hr", { cls: "npc-detail-divider" });
     this.addField(contentEl, "Appearance", this.npc.visualIdentifiers);
 
-    new Setting(contentEl).addButton((btn) =>
-      btn
-        .setButtonText("Edit")
-        .onClick(() => {
-          this.close();
-          this.onEdit();
-        })
-    );
+    new Setting(contentEl)
+      .addButton((btn) =>
+        btn
+          .setButtonText("Edit")
+          .setCta()
+          .onClick(() => {
+            this.close();
+            this.onEdit();
+          })
+      )
+      .addButton((btn) =>
+        btn
+          .setButtonText("Reset")
+          .setClass("npc-btn-reset")
+          .onClick(() => {
+            this.close();
+            this.onReset();
+          })
+      );
   }
 
   private addField(parent: HTMLElement, label: string, value: string) {

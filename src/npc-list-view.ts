@@ -62,6 +62,20 @@ export class NpcListView extends ItemView {
       if (e.key === "Enter") submit();
     });
 
+    // Pick random unsaved NPC
+    const randomBtn = contentEl.createEl("button", {
+      text: "Pick random unsaved",
+      cls: "npc-random-btn",
+    });
+    randomBtn.addEventListener("click", () => {
+      const unsaved = [...NPC_NAMES, ...Object.keys(data)].filter(
+        (n) => !data[n]
+      );
+      if (!unsaved.length) return;
+      const name = unsaved[Math.floor(Math.random() * unsaved.length)];
+      this.openEditModal(name);
+    });
+
     // Build sorted name list: saved first, then unsaved, custom names included
     const data: NPCData = this.plugin.npcData;
     const customNames = Object.keys(data).filter((n) => !NPC_NAMES.includes(n));
@@ -95,7 +109,15 @@ export class NpcListView extends ItemView {
 
     if (isFilled) {
       const npc = data[name];
-      new NpcDetailModal(this.app, npc, () => this.openEditModal(name)).open();
+      new NpcDetailModal(
+        this.app,
+        npc,
+        () => this.openEditModal(name),
+        async () => {
+          await this.plugin.deleteNpcFile(name);
+          this.render();
+        }
+      ).open();
     } else {
       this.openEditModal(name);
     }

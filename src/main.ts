@@ -78,6 +78,15 @@ export default class NpcGeneratorPlugin extends Plugin {
     }
   }
 
+  async deleteNpcFile(name: string) {
+    const path = `${this.settings.npcFolder}/${name}.md`;
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (file instanceof TFile) {
+      await this.app.vault.delete(file);
+    }
+    delete this.npcData[name];
+  }
+
   async saveNpcFile(npc: NPC) {
     const folder = this.settings.npcFolder;
     const path = `${folder}/${npc.name}.md`;

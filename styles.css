@@ -48,6 +48,27 @@
   background: var(--interactive-accent-hover);
 }
 
+.npc-random-btn {
+  width: 100%;
+  margin-bottom: 10px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 5px 8px;
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.npc-random-btn:hover {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+}
+
+.npc-btn-reset {
+  color: var(--text-error) !important;
+}
+
 .npc-list {
   list-style: none;
   margin: 0;
