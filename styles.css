@@ -1,0 +1,177 @@
+/* ── NPC List View ─────────────────────────────────────── */
+
+.npc-list-view {
+  padding: 8px;
+}
+
+.npc-list-view h3 {
+  margin: 0 0 12px;
+  font-size: var(--font-ui-medium);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.npc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.npc-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.1s;
+}
+
+.npc-list-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.npc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.npc-list-item--filled .npc-status-dot {
+  background: var(--color-green);
+}
+
+.npc-list-item--empty .npc-status-dot {
+  background: var(--background-modifier-border);
+}
+
+.npc-list-item--filled .npc-list-name {
+  color: var(--text-normal);
+}
+
+.npc-list-item--empty .npc-list-name {
+  color: var(--text-muted);
+}
+
+/* ── Edit Modal ────────────────────────────────────────── */
+
+.npc-edit-modal h2 {
+  margin-top: 0;
+}
+
+.npc-textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  margin-top: 6px;
+  background: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 6px 8px;
+  font-family: var(--font-text);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+.npc-textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* ── Detail Modal ──────────────────────────────────────── */
+
+.npc-detail-modal {
+  --sb-bg:      #FDF1DC;
+  --sb-border:  #9C2B1B;
+  --sb-heading: #7A200D;
+  --sb-text:    #1C1C1C;
+  --sb-font:    "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.npc-detail-role {
+  font-family: var(--sb-font);
+  font-weight: 800;
+  font-size: 1.1em;
+  color: var(--sb-heading);
+  margin: -4px 0 10px;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.npc-detail-modal .modal-content {
+  background: var(--sb-bg);
+  border-top: 7px solid var(--sb-border);
+  border-bottom: 7px solid var(--sb-border);
+  border-left: 2px solid var(--sb-border);
+  border-right: 2px solid var(--sb-border);
+  font-family: var(--sb-font);
+  color: var(--sb-text);
+  padding: 20px 24px;
+}
+
+.npc-detail-modal h2 {
+  font-family: var(--sb-font);
+  font-size: 1.6em;
+  color: var(--sb-heading);
+  margin: 0 0 8px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.npc-detail-header {
+  margin-bottom: 14px;
+}
+
+.npc-disposition {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.npc-disposition--friendly { background: #3a7a3a; color: #fff; }
+.npc-disposition--neutral  { background: #7a6020; color: #fff; }
+.npc-disposition--hostile  { background: #9C2B1B; color: #fff; }
+.npc-disposition--unknown  { background: #888;    color: #fff; }
+
+.npc-detail-divider {
+  border: none;
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--sb-border) 12%,
+    var(--sb-border) 88%,
+    transparent 100%
+  );
+  margin: 10px 0;
+  border-radius: 2px;
+}
+
+.npc-detail-row {
+  margin-bottom: 12px;
+}
+
+.npc-detail-label {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant: small-caps;
+  color: var(--sb-heading);
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.npc-detail-value {
+  margin: 0;
+  font-size: 0.92em;
+  line-height: 1.6;
+  color: var(--sb-text);
+}

@@ -1,0 +1,9 @@
+{
+  "id": "npc-generator",
+  "name": "NPC Generator",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Track and manage NPCs in your campaign.",
+  "author": "Davy Wentworth",
+  "isDesktopOnly": false
+}

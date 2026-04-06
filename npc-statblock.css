@@ -1,0 +1,112 @@
+/* ─────────────────────────────────────────────────────────
+   NPC Stat Block — Obsidian CSS Snippet
+   Place this file in <vault>/.obsidian/snippets/
+   Then enable it under Settings → Appearance → CSS Snippets
+   ───────────────────────────────────────────────────────── */
+
+.npc-statblock {
+  --sb-bg:       #FDF1DC;
+  --sb-border:   #9C2B1B;
+  --sb-heading:  #7A200D;
+  --sb-rule-bg:  #9C2B1B;
+  --sb-text:     #1C1C1C;
+  --sb-font:     "Palatino Linotype", Palatino, Georgia, serif;
+
+  background: var(--sb-bg) !important;
+  border-top: 7px solid var(--sb-border);
+  border-bottom: 7px solid var(--sb-border);
+  border-left: 2px solid var(--sb-border);
+  border-right: 2px solid var(--sb-border);
+  padding: 16px 20px 20px !important;
+  max-width: 660px;
+  margin: 24px auto;
+  box-shadow: 3px 4px 18px rgba(0, 0, 0, 0.45);
+  font-family: var(--sb-font);
+  color: var(--sb-text);
+  line-height: 1.55;
+}
+
+/* Title */
+.npc-statblock h1 {
+  font-family: var(--sb-font);
+  font-size: 1.7em;
+  font-weight: bold;
+  color: var(--sb-heading);
+  margin: 0 0 6px;
+  border-bottom: none !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Role — subhead just below the title */
+.npc-statblock .npc-role {
+  font-size: 1.2em;
+  font-weight: 800;
+  font-variant: small-caps;
+  color: var(--sb-heading);
+  margin: -6px 0 10px;
+  letter-spacing: 0.06em;
+}
+
+/* Section headings (## Personality, ## Appearance) */
+.npc-statblock h2 {
+  font-family: var(--sb-font);
+  font-size: 0.95em;
+  font-variant: small-caps;
+  font-weight: bold;
+  color: var(--sb-heading);
+  margin: 4px 0 4px;
+  border-bottom: none !important;
+  letter-spacing: 0.03em;
+}
+
+/* Body text */
+.npc-statblock p {
+  margin: 2px 0 6px;
+  font-size: 0.92em;
+}
+
+/* Inline bold labels like **Location:** */
+.npc-statblock strong {
+  color: var(--sb-heading);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+/* Tapered divider — the iconic stat block separator */
+.npc-statblock hr {
+  border: none;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--sb-rule-bg) 12%,
+    var(--sb-rule-bg) 88%,
+    transparent 100%
+  );
+  margin: 10px 0;
+  border-radius: 2px;
+}
+
+/* Disposition pill */
+.npc-disp {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.npc-disp--friendly { background: #3a7a3a; }
+.npc-disp--neutral  { background: #7a6020; }
+.npc-disp--hostile  { background: #9C2B1B; }
+.npc-disp--unknown  { background: #888;    }
+
+/* Embedded notes (![[Name]]) — keep the frame visible */
+.markdown-embed .npc-statblock {
+  margin: 0;
+  box-shadow: none;
+  border-left-width: 2px;
+  border-right-width: 2px;
+}
