@@ -25,6 +25,10 @@ export class NpcDetailModal extends Modal {
     contentEl.empty();
     contentEl.addClass("npc-detail-modal");
 
+    if (this.npc.deceased) {
+      contentEl.createDiv({ text: "DECEASED", cls: "npc-deceased-stamp" });
+    }
+
     contentEl.createEl("h2", { text: this.npc.name });
     if (this.npc.role) {
       contentEl.createEl("p", { text: this.npc.role, cls: "npc-detail-role" });

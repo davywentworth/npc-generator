@@ -5,6 +5,7 @@
    ───────────────────────────────────────────────────────── */
 
 .npc-statblock {
+  position: relative;
   --sb-bg:       #FDF1DC;
   --sb-border:   #9C2B1B;
   --sb-heading:  #7A200D;
@@ -117,6 +118,38 @@
     transparent 100%
   );
   margin: 10px 0;
+}
+
+/* Deceased rubber stamp overlay */
+.npc-statblock .npc-deceased-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 4.5em;
+  font-weight: 900;
+  font-family: var(--sb-font);
+  font-variant: small-caps;
+  letter-spacing: 0.2em;
+  color: rgba(156, 43, 27, 0.38);
+  border: 8px solid rgba(156, 43, 27, 0.38);
+  border-radius: 4px;
+  padding: 10px 30px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Hide Obsidian's inline title — we use the H1 in the note body */
+.npc-statblock .inline-title {
+  display: none !important;
+}
+
+/* Hide the frontmatter properties panel on NPC notes */
+.npc-statblock .metadata-container,
+.markdown-preview-view.npc-statblock .metadata-container,
+.markdown-reading-view .npc-statblock .metadata-container {
+  display: none !important;
 }
 
 /* Embedded notes (![[Name]]) — keep the frame visible */

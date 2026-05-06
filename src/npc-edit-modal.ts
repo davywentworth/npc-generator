@@ -104,6 +104,14 @@ export class NpcEditModal extends Modal {
       this.npc.visualIdentifiers = visualsArea.value;
     });
 
+    new Setting(contentEl)
+      .setName("Deceased")
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.npc.deceased ?? false)
+          .onChange((v) => (this.npc.deceased = v))
+      );
+
     new Setting(contentEl).addButton((btn) =>
       btn
         .setButtonText("Save")

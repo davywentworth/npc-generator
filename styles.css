@@ -140,6 +140,31 @@
   box-shadow: 0 0 0 2px var(--interactive-accent-hover);
 }
 
+/* ── Deceased Stamp ────────────────────────────────────── */
+
+.npc-deceased-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 3.2em;
+  font-weight: 900;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-variant: small-caps;
+  letter-spacing: 0.2em;
+  color: rgba(156, 43, 27, 0.38);
+  border: 7px solid rgba(156, 43, 27, 0.38);
+  border-radius: 4px;
+  padding: 8px 24px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.npc-detail-modal .modal-content {
+  position: relative;
+}
+
 /* ── Detail Modal ──────────────────────────────────────── */
 
 .npc-detail-modal {

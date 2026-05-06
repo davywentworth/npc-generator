@@ -12,7 +12,6 @@ export default class NpcGeneratorPlugin extends Plugin {
 
   async onload() {
     await this.loadSettings();
-    await this.loadNpcData();
 
     this.registerView(
       VIEW_TYPE_NPC,
@@ -30,6 +29,15 @@ export default class NpcGeneratorPlugin extends Plugin {
     });
 
     this.addSettingTab(new NpcSettingTab(this.app, this));
+
+    this.app.workspace.onLayoutReady(async () => {
+      await this.loadNpcData();
+      this.app.workspace.getLeavesOfType(VIEW_TYPE_NPC).forEach((leaf) => {
+        if (leaf.view instanceof NpcListView) {
+          (leaf.view as NpcListView).render();
+        }
+      });
+    });
   }
 
   async onunload() {
@@ -63,15 +71,16 @@ export default class NpcGeneratorPlugin extends Plugin {
     const match = content.match(/^---\n([\s\S]*?)\n---/);
     if (!match) return null;
     try {
-      const yaml = parseYaml(match[1]) as Record<string, string>;
+      const yaml = parseYaml(match[1]) as Record<string, unknown>;
       return {
         name: filename,
-        role: yaml.role ?? "",
-        location: yaml.location ?? "",
-        faction: yaml.faction ?? "",
-        disposition: yaml.disposition ?? "unknown",
-        personalityTraits: yaml.personalityTraits ?? "",
-        visualIdentifiers: yaml.visualIdentifiers ?? "",
+        role: (yaml.role as string) ?? "",
+        location: (yaml.location as string) ?? "",
+        faction: (yaml.faction as string) ?? "",
+        disposition: (yaml.disposition as string) ?? "unknown",
+        personalityTraits: (yaml.personalityTraits as string) ?? "",
+        visualIdentifiers: (yaml.visualIdentifiers as string) ?? "",
+        deceased: yaml.deceased === true,
       };
     } catch {
       return null;
@@ -109,7 +118,6 @@ export default class NpcGeneratorPlugin extends Plugin {
   private buildMarkdown(npc: NPC): string {
     const dispositionLabel =
       npc.disposition.charAt(0).toUpperCase() + npc.disposition.slice(1);
-
     return [
       "---",
       `role: "${npc.role}"`,
@@ -118,9 +126,11 @@ export default class NpcGeneratorPlugin extends Plugin {
       `disposition: ${npc.disposition}`,
       `personalityTraits: "${npc.personalityTraits.replace(/"/g, '\\"')}"`,
       `visualIdentifiers: "${npc.visualIdentifiers.replace(/"/g, '\\"')}"`,
+      `deceased: ${npc.deceased}`,
       "cssclasses: npc-statblock",
       "---",
       "",
+      ...(npc.deceased ? ['<div class="npc-deceased-stamp">DECEASED</div>', ""] : []),
       `# ${npc.name}`,
       ...(npc.role ? [`<p class="npc-role">${npc.role}</p>`, ""] : [""]),
       "---",

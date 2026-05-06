@@ -6,6 +6,7 @@ export interface NPC {
   disposition: string;
   personalityTraits: string;
   visualIdentifiers: string;
+  deceased: boolean;
 }
 
 export type NPCData = Record<string, NPC>;
