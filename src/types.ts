@@ -13,4 +13,5 @@ export type NPCData = Record<string, NPC>;
 
 export interface NpcPluginSettings {
   npcFolder: string;
+  collapsedGroups: string[];
 }

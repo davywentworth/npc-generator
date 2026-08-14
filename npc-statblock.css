@@ -120,8 +120,13 @@
   margin: 10px 0;
 }
 
-/* Deceased rubber stamp overlay */
-.npc-statblock .npc-deceased-stamp {
+/* Deceased rubber stamp overlay — pure CSS, keyed off the npc-deceased
+   cssclass so it anchors to the full note container (.markdown-preview-view
+   or .cm-editor) in both Reading view and Live Preview. A raw HTML <div> in
+   the note body only ever gets wrapped in a single CodeMirror line's widget
+   in Live Preview, which clips/mis-centers position:absolute content. */
+.npc-statblock.npc-deceased::after {
+  content: "DECEASED";
   position: absolute;
   top: 50%;
   left: 50%;

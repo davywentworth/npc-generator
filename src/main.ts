@@ -4,6 +4,7 @@ import { NPC, NPCData, NpcPluginSettings } from "./types";
 
 const DEFAULT_SETTINGS: NpcPluginSettings = {
   npcFolder: "NPCs",
+  collapsedGroups: [],
 };
 
 export default class NpcGeneratorPlugin extends Plugin {
@@ -27,8 +28,6 @@ export default class NpcGeneratorPlugin extends Plugin {
       name: "Open NPC Tracker",
       callback: () => this.activateView(),
     });
-
-    this.addSettingTab(new NpcSettingTab(this.app, this));
 
     this.app.workspace.onLayoutReady(async () => {
       await this.loadNpcData();
@@ -127,10 +126,11 @@ export default class NpcGeneratorPlugin extends Plugin {
       `personalityTraits: "${npc.personalityTraits.replace(/"/g, '\\"')}"`,
       `visualIdentifiers: "${npc.visualIdentifiers.replace(/"/g, '\\"')}"`,
       `deceased: ${npc.deceased}`,
-      "cssclasses: npc-statblock",
+      ...(npc.deceased
+        ? ["cssclasses:", "  - npc-statblock", "  - npc-deceased"]
+        : ["cssclasses: npc-statblock"]),
       "---",
       "",
-      ...(npc.deceased ? ['<div class="npc-deceased-stamp">DECEASED</div>', ""] : []),
       `# ${npc.name}`,
       ...(npc.role ? [`<p class="npc-role">${npc.role}</p>`, ""] : [""]),
       "---",

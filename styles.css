@@ -69,10 +69,50 @@
   color: var(--text-error) !important;
 }
 
+.npc-group {
+  margin-bottom: 6px;
+}
+
+.npc-group-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-muted);
+}
+
+.npc-group-header:hover {
+  color: var(--text-normal);
+}
+
+.npc-group-chevron {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.npc-group-chevron svg {
+  width: 12px;
+  height: 12px;
+}
+
+.npc-group-title {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 .npc-list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 16px;
+}
+
+.npc-list--collapsed {
+  display: none;
 }
 
 .npc-list-item {
@@ -97,13 +137,14 @@
   flex-shrink: 0;
 }
 
-.npc-list-item--filled .npc-status-dot {
-  background: var(--color-green);
-}
-
 .npc-list-item--empty .npc-status-dot {
   background: var(--background-modifier-border);
 }
+
+.npc-status-dot--friendly { background: #3a7a3a; }
+.npc-status-dot--neutral  { background: #7a6020; }
+.npc-status-dot--hostile  { background: #9C2B1B; }
+.npc-status-dot--unknown  { background: #888; }
 
 .npc-list-item--filled .npc-list-name {
   color: var(--text-normal);
@@ -161,13 +202,10 @@
   z-index: 10;
 }
 
-.npc-detail-modal .modal-content {
-  position: relative;
-}
-
 /* ── Detail Modal ──────────────────────────────────────── */
 
 .npc-detail-modal {
+  position: relative;
   --sb-bg:      #FDF1DC;
   --sb-border:  #9C2B1B;
   --sb-heading: #7A200D;
